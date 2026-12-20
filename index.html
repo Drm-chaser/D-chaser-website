@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D_chaser の 小站</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* ===== 顶栏 ===== */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0;
+            background: #fff;
+            border-bottom: 1px solid #dfe6e9;
+            z-index: 100;
+        }
+
+        .navbar-inner {
+            max-width: 900px; margin: 0 auto;
+            padding: 12px 20px;
+            display: flex; align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.2em; font-weight: bold;
+            color: #2c3e50; text-decoration: none;
+            margin-right: auto;
+            white-space: nowrap;
+        }
+
+        .navbar-links {
+            display: flex; gap: 22px;
+            margin-right: 16px;
+        }
+
+        .navbar-links a {
+            color: #555; text-decoration: none; font-size: 0.95em;
+        }
+        .navbar-links a:hover { color: #2c3e50; }
+
+        /* 搜索框 */
+        .search-box { display: flex; }
+        .search-box input,
+        .search-box button {
+            height: 34px;
+            border: 1px solid #b2bec3;
+            font-size: 0.9em;
+            border-radius: 0;
+            outline: none;
+        }
+        .search-box input {
+            padding: 0 12px; width: 150px;
+            background: #fafafa;
+        }
+        .search-box input:focus { border-color: #2c3e50; background: #fff; }
+        .search-box button {
+            border-left: none;
+            background: #2c3e50; color: #fff;
+            padding: 0 14px; cursor: pointer;
+        }
+        .search-box button:hover { background: #1a252f; }
+
+        /* ===== 主体 ===== */
+        .container {
+            max-width: 900px; margin: 0 auto;
+            padding: 90px 20px 60px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 30px; margin-bottom: 40px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        header h1 { font-size: 2.2em; margin-bottom: 8px; }
+
+        section { margin-bottom: 45px; }
+
+        section h2 {
+            font-size: 1.4em;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 6px; margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .about p { color: #444; margin-bottom: 12px; }
+
+        /* 技能 */
+        .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skills span {
+            background: #eaf0f4; color: #2c3e50;
+            border: 1px solid #d4dde3;
+            padding: 5px 12px; font-size: 0.9em;
+        }
+
+        /* 卡片通用 */
+        .card {
+            background: #fafafa; border: 1px solid #e5e5e5;
+            padding: 18px; margin-bottom: 12px;
+        }
+        .card:hover { border-color: #2c3e50; }
+        .card h3 { margin-bottom: 6px; }
+        .card p { color: #666; font-size: 0.95em; margin-bottom: 6px; }
+        .card a { color: #2c3e50; text-decoration: none; font-size: 0.9em; }
+        .card a:hover { text-decoration: underline; }
+
+        /* 文章列表 */
+        .article-meta { color: #999; font-size: 0.85em; }
+
+        /* 联系 */
+        .contact { text-align: center; }
+        .contact a {
+            color: #2c3e50; text-decoration: none;
+            margin: 0 12px; font-size: 1.05em;
+        }
+        .contact a:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center; color: #888; font-size: 0.85em;
+            margin-top: 50px; padding-top: 18px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        /* 搜索无结果提示 */
+        .no-result {
+            display: none;
+            color: #999; padding: 20px 0;
+            font-size: 0.95em;
+        }
+
+        /* 移动端 */
+        @media (max-width: 700px) {
+            .navbar-inner { flex-wrap: wrap; }
+            .navbar-links { order: 3; width: 100%; margin: 10px 0 0; }
+            .search-box input { width: 110px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="#" class="navbar-brand">D_chaser の 小站</a>
+            <div class="navbar-links">
+                <a href="#about">关于</a>
+                <a href="#skills">技能</a>
+                <a href="#projects">项目</a>
+                <a href="#articles">文章</a>
+                <a href="#contact">联系</a>
+            </div>
+            <form class="search-box" onsubmit="return doSearch(event)">
+                <input type="text" id="searchInput" placeholder="搜索...">
+                <button type="submit">搜索</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>D_chaser</h1>
+            <p>个人开发者</p>
+        </header>
+
+        <section id="about" class="about">
+            <h2>关于我</h2>
+            <p>你好，我是一名专注于 Vibe Coding（迫真）的个人开发者，喜欢构建简洁高效的工具和软件。</p>
+            <p>热爱创造，持续学习，享受从 0 到 1 创造的过程。</p>
+        </section>
+
+        <section id="skills">
+            <h2>技术栈</h2>
+            <div class="skills">
+                <span>JavaScript</span>
+                <span>Python</span>
+                <span>Node.js</span>
+                <span>OpenJS for minecraft</span>
+                <span>Electron</span>
+                <span>Tauri</span>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>项目</h2>
+            <div id="projectList">
+                <div class="card search-item">
+                    <h3>📝 MCP Bridge</h3>
+                    <p>一个连接 AI 模型和本地工具的桥接服务。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+                <div class="card search-item">
+                    <h3>🔧 BlockLang</h3>
+                    <p>面向 Minecraft 的脚本语言与运行时。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+                <div class="card search-item">
+                    <h3>🚀 DeskTool</h3>
+                    <p>基于 Tauri 的轻量级桌面工具集。</p>
+                    <a href="#">查看详情 →</a>
+                </div>
+            </div>
+            <div id="noResult" class="no-result">没有找到相关项目，换个关键词试试吧。</div>
+        </section>
+
+        <!-- 文章分类 -->
+        <section id="articles">
+            <h2>文章</h2>
+            <div id="articleList">
+                <div class="card search-item">
+                    <h3>用 Tauri 替代 Electron 的心得</h3>
+                    <p class="article-meta">2026-01-15 · Tauri · Rust</p>
+                    <p>从打包体积到内存占用，聊聊迁移过程中的坑与收获。</p>
+                    <a href="#">阅读全文 →</a>
+                </div>
+                <div class="card search-item">
+                    <h3>Minecraft OpenJS 开发笔记</h3>
+                    <p class="article-meta">2025-12-02 · Minecraft · JavaScript</p>
+                    <p>记录在用 JS 给 MC 写模组时踩过的一些坑。</p>
+                    <a href="#">阅读全文 →</a>
+                </div>
+                <div class="card search-item">
+                    <h3>Vibe Coding 是什么</h3>
+                    <p class="article-meta">2025-11-10 · 随笔</p>
+                    <p>随便聊聊我对 Vibe Coding 的理解和日常实践。</p>
+                    <a href="#">阅读全文 →</a>
+                </div>
+            </div>
+            <!-- 文章无结果提示 -->
+            <div id="articleNoResult" class="no-result">没有找到相关文章，换个关键词试试吧。</div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>联系我</h2>
+            <a href="mailto:your.email@example.com">Email</a>
+            <a href="https://github.com/yourusername">GitHub</a>
+            <a href="https://twitter.com/yourusername">Twitter</a>
+            <a href="/blog">博客</a>
+        </section>
+
+        <footer>
+            <p>© 2026 D_chaser · Built with HTML & CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <script>
+        function doSearch(e) {
+            e.preventDefault();
+            const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+            const noResult = document.getElementById('noResult');
+            const articleNoResult = document.getElementById('articleNoResult');
+
+            // 项目卡片
+            const projectItems = document.querySelectorAll('#projectList .search-item');
+            let hasProject = false;
+            projectItems.forEach(item => {
+                const hit = !kw || item.innerText.toLowerCase().includes(kw);
+                item.style.display = hit ? '' : 'none';
+                if (hit) hasProject = true;
+            });
+            noResult.style.display = (kw && !hasProject) ? 'block' : 'none';
+
+            // 文章卡片
+            const articleItems = document.querySelectorAll('#articleList .search-item');
+            let hasArticle = false;
+            articleItems.forEach(item => {
+                const hit = !kw || item.innerText.toLowerCase().includes(kw);
+                item.style.display = hit ? '' : 'none';
+                if (hit) hasArticle = true;
+            });
+            articleNoResult.style.display = (kw && !hasArticle) ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
